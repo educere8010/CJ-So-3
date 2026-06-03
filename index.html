@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>천재(소영순) Lesson 3 · 학습앱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F1E8;
+    --card:#FFFDF8;
+    --ink:#221C15;
+    --ink-soft:#5B5246;
+    --ink-faint:#8C8170;
+    --accent:#C75B2C;
+    --accent-deep:#9E4419;
+    --accent-wash:#F4E3D6;
+    --safe:#2F7A66;
+    --safe-wash:#DDEBE5;
+    --line:#E4DACB;
+    --line-strong:#D2C5B0;
+    --shadow:0 1px 2px rgba(60,45,25,.05), 0 10px 30px -12px rgba(80,55,25,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Gowun Dodum","Noto Sans KR",sans-serif;
+    line-height:1.75;
+    font-size:16px;
+    background-image:radial-gradient(rgba(160,130,90,.05) 1px, transparent 1px);
+    background-size:22px 22px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .eng{font-family:"Fraunces",Georgia,serif;}
+  /* ---------- HEADER ---------- */
+  header{
+    padding:34px 20px 26px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#FBF6EC 0%, var(--paper) 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  header .kicker{
+    display:inline-block;
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;
+    border:1px solid var(--accent);border-radius:30px;
+    padding:5px 16px;margin-bottom:16px;
+  }
+  header h1{
+    font-family:"Fraunces",serif;font-weight:800;
+    font-size:clamp(28px,7vw,46px);line-height:1.1;
+    letter-spacing:-.01em;
+  }
+  header h1 .sub{display:block;font-size:clamp(15px,4vw,20px);color:var(--ink-soft);font-weight:500;font-style:italic;margin-top:8px;font-family:"Fraunces",serif;}
+  header .meta{margin-top:14px;color:var(--ink-faint);font-size:14px;}
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,241,232,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-strong);
+    padding:8px 0;
+  }
+  .nav-scroll{
+    display:flex;gap:6px;overflow-x:auto;padding:0 14px;
+    scrollbar-width:none;max-width:920px;margin:0 auto;
+  }
+  .nav-scroll::-webkit-scrollbar{display:none}
+  .nav-scroll button{
+    flex:0 0 auto;border:1px solid transparent;background:transparent;
+    color:var(--ink-soft);font-family:inherit;font-size:14.5px;font-weight:500;
+    padding:9px 15px;border-radius:30px;cursor:pointer;white-space:nowrap;
+    transition:all .18s ease;
+  }
+  .nav-scroll button:hover{background:var(--accent-wash);color:var(--accent-deep)}
+  .nav-scroll button.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px -4px rgba(199,91,44,.6)}
+  /* ---------- LAYOUT ---------- */
+  main{max-width:760px;margin:0 auto;padding:26px 18px 80px;}
+  .tab{display:none;animation:fade .4s ease}
+  .tab.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .section-head{display:flex;align-items:baseline;gap:12px;margin:6px 0 18px;flex-wrap:wrap}
+  .section-head h2{font-family:"Fraunces",serif;font-size:26px;font-weight:700}
+  .section-head .ko{color:var(--ink-faint);font-size:15px}
+  .lead{color:var(--ink-soft);margin-bottom:22px;font-size:15px}
+  /* ---------- CARD ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px;margin-bottom:18px;box-shadow:var(--shadow);
+  }
+  .card-title{
+    display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;
+    margin-bottom:4px;color:var(--ink);
+  }
+  .pill{
+    font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:20px;
+    background:var(--accent-wash);color:var(--accent-deep);
+  }
+  .pill.safe{background:var(--safe-wash);color:var(--safe)}
+  .card-sub{color:var(--ink-faint);font-size:13px;margin-bottom:14px}
+  /* ---------- DIALOGUE ---------- */
+  .toggle-row{display:flex;justify-content:flex-end;margin-bottom:14px}
+  .toggle-btn{
+    background:var(--ink);color:#fff;border:none;font-family:inherit;font-size:13px;
+    padding:8px 16px;border-radius:30px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+    transition:transform .15s;
+  }
+  .toggle-btn:active{transform:scale(.96)}
+  .line{padding:7px 0;border-bottom:1px dashed var(--line);}
+  .line:last-child{border-bottom:none}
+  .line .who{display:inline-block;min-width:30px;font-weight:700;color:var(--accent);font-family:"Fraunces",serif}
+  .line .en{font-family:"Fraunces",serif;font-size:16.5px}
+  .line .ko-t{display:none;color:var(--ink-soft);font-size:14px;margin-top:3px;padding-left:34px}
+  .show-ko .line .ko-t{display:block}
+  mark{background:var(--accent-wash);color:var(--accent-deep);padding:0 3px;border-radius:4px;font-weight:600;}
+  mark.g{background:var(--safe-wash);color:var(--safe)}
+  /* ---------- READING ---------- */
+  .para{margin-bottom:16px}
+  .para .en{font-family:"Fraunces",serif;font-size:17px;line-height:1.85}
+  .para .ko-t{display:none;color:var(--ink-soft);font-size:14.5px;margin-top:8px;padding:12px 14px;background:#FBF6EC;border-left:3px solid var(--line-strong);border-radius:0 8px 8px 0}
+  .show-ko .para .ko-t{display:block}
+  .pnum{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;align-items:center;justify-content:center;font-family:"Fraunces",serif;margin-right:8px;vertical-align:1px}
+  .story-title{font-family:"Fraunces",serif;font-size:18px;font-weight:700;color:var(--accent-deep);margin:2px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent-wash)}
+  /* ---------- EXPRESSION / GRAMMAR ---------- */
+  .ex-eng{font-family:"Fraunces",serif;font-size:16px;color:var(--ink);margin:2px 0}
+  .ex-ko{color:var(--ink-faint);font-size:13.5px;margin-bottom:10px}
+  .gbox{background:#FBF6EC;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .gbox .label{font-weight:700;color:var(--accent-deep);font-size:14px;margin-bottom:6px}
+  .ex-list li{list-style:none;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .ex-list li:last-child{border:none}
+  .formula{display:inline-block;background:var(--ink);color:#fff;font-family:"Fraunces",serif;padding:4px 12px;border-radius:8px;font-size:15px;margin:4px 0}
+  table.usage{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  table.usage td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.usage td:first-child{font-weight:700;color:var(--safe);white-space:nowrap;width:74px}
+  /* ---------- SENTENCE ANALYSIS ---------- */
+  details.analysis{margin-top:14px;border-top:1px solid var(--line);}
+  details.analysis summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent-deep);padding:11px 0 7px;display:flex;align-items:center;gap:7px;user-select:none}
+  details.analysis summary::-webkit-details-marker{display:none}
+  details.analysis summary::after{content:"▾";margin-left:auto;transition:transform .2s;color:var(--ink-faint);font-size:12px}
+  details.analysis[open] summary::after{transform:rotate(180deg)}
+  .ana-body{padding:2px 0 4px}
+  .ana-item{font-size:13.5px;color:var(--ink-soft);padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.65}
+  .ana-item:last-child{border:none}
+  .ana-key{font-family:"Fraunces",serif;font-weight:700;color:var(--accent-deep)}
+  .ana-item.g .ana-key{color:var(--safe)}
+  /* ---------- FLASHCARDS ---------- */
+  .vocab-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  .filter-btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft);font-family:inherit;font-size:13px;padding:7px 14px;border-radius:30px;cursor:pointer}
+  .filter-btn.active{background:var(--safe);color:#fff;border-color:var(--safe)}
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .flip{perspective:900px;height:96px;cursor:pointer}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.flipped .flip-in{transform:rotateY(180deg)}
+  .flip-face{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:14px;padding:8px;border:1px solid var(--line)}
+  .flip-front{background:var(--card);font-family:"Fraunces",serif;font-size:16px;font-weight:600}
+  .flip-back{background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:14.5px}
+  .flip-back small{display:block;color:#caa;font-family:"Fraunces",serif;font-size:11px;margin-top:4px}
+  .hint{font-size:13px;color:var(--ink-faint);margin-bottom:14px;text-align:center}
+  /* ---------- QUIZ ---------- */
+  .q{margin-bottom:14px}
+  .q .qnum{font-family:"Fraunces",serif;color:var(--accent);font-weight:700;margin-right:6px}
+  .q .qtext{font-size:15.5px;margin-bottom:10px}
+  .q .qtext .blank{font-family:"Fraunces",serif;border-bottom:2px solid var(--accent);padding:0 22px}
+  .q .qen{font-family:"Fraunces",serif}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{border:1px solid var(--line-strong);background:var(--card);border-radius:12px;padding:11px 14px;cursor:pointer;font-family:inherit;font-size:15px;text-align:left;transition:all .15s;display:flex;align-items:center;gap:10px}
+  .opt .mk{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-strong);flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+  .opt .opt-en{font-family:"Fraunces",serif}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:var(--safe-wash);border-color:var(--safe)}
+  .opt.correct .mk{background:var(--safe);border-color:var(--safe)}
+  .opt.wrong{background:#FBE6E0;border-color:var(--accent)}
+  .opt.wrong .mk{background:var(--accent);border-color:var(--accent)}
+  .opt.disabled{pointer-events:none;opacity:.85}
+  .explain{display:none;margin-top:10px;padding:10px 14px;background:#FBF6EC;border-radius:10px;font-size:13.5px;color:var(--ink-soft);border-left:3px solid var(--safe)}
+  .explain.show{display:block}
+  .scorebar{position:sticky;bottom:0;background:rgba(34,28,21,.96);color:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:20px;backdrop-filter:blur(8px)}
+  .scorebar button{background:var(--accent);color:#fff;border:none;font-family:inherit;padding:8px 16px;border-radius:30px;cursor:pointer;font-size:14px}
+  .scorebar .num{font-family:"Fraunces",serif;font-size:20px;font-weight:700}
+  /* ---------- STUDY POINTS ---------- */
+  .goal{display:flex;gap:14px;margin-bottom:16px}
+  .goal .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--accent-wash);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .goal .ic.safe{background:var(--safe-wash)}
+  .goal h3{font-size:16px;margin-bottom:3px}
+  .goal p{font-size:14px;color:var(--ink-soft)}
+  .goal .eg{font-family:"Fraunces",serif;color:var(--accent-deep);font-size:14.5px;margin-top:4px}
+  footer{text-align:center;padding:30px 20px;color:var(--ink-faint);font-size:13px;border-top:1px solid var(--line)}
+  .tip{background:var(--safe-wash);border-radius:12px;padding:12px 16px;font-size:13.5px;color:var(--safe);margin-bottom:18px;border:1px solid #cfe0d8}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="kicker">중2 천재(소영순) · Lesson 3</span>
+  <h1>New Ideas Bring Big Changes
+    <span class="sub">— 에듀케레 영수학원 —</span>
+  </h1>
+  <p class="meta">대화문 · 본문 · 단어 · 표현 · 문법 · 확인문제</p>
+</header>
+
+<nav>
+  <div class="nav-scroll" id="nav">
+    <button class="active" data-tab="goal">학습 목표</button>
+    <button data-tab="dialogue">대화문</button>
+    <button data-tab="reading">본문</button>
+    <button data-tab="grammar">표현·문법</button>
+    <button data-tab="vocab">단어장</button>
+    <button data-tab="quiz">확인문제</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 학습 목표 ============ -->
+<section class="tab show" id="goal">
+  <div class="section-head"><h2>Study Points</h2><span class="ko">이번 단원 핵심 한눈에 보기</span></div>
+  <p class="lead">새로운 아이디어와 발명을 소재로 <b>설명 요청하기</b>와 <b>확실성 정도 표현하기</b>를 배우고, 어법으로는 <b>접속사 although</b>와 <b>수동태</b>를 학습합니다.</p>
+
+  <div class="card">
+    <div class="card-title"><span class="pill">FUNCTIONS</span> 의사소통 기능</div>
+    <div class="goal" style="margin-top:14px">
+      <div class="ic">❓</div>
+      <div>
+        <h3>설명 요청하기</h3>
+        <p>어떤 내용에 대해 더 자세한 설명을 정중히 요청할 때</p>
+        <div class="eg">"Could you explain more about it?"</div>
+        <p style="margin-top:2px">그것에 대해 더 설명해 주실 수 있나요?</p>
+      </div>
+    </div>
+    <div class="goal">
+      <div class="ic safe">✅</div>
+      <div>
+        <h3>확실성 정도 표현하기</h3>
+        <p>자신의 생각·사실에 대한 확신을 나타낼 때</p>
+        <div class="eg" style="color:var(--safe)">"I'm sure that the red rocket will go the highest."</div>
+        <p style="margin-top:2px">나는 빨간 로켓이 가장 높이 갈 거라고 확신해.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill safe">FORMS</span> 목표 어법</div>
+    <div class="goal" style="margin-top:14px">
+      <div class="ic">🔀</div>
+      <div>
+        <h3>접속사 although (비록 ~이지만)</h3>
+        <div class="eg"><mark>Although</mark> the chips remained in the cookies, she was not disappointed.</div>
+        <p>비록 조각들이 쿠키에 남아 있었<b>지만</b>, 그녀는 실망하지 않았다. (양보의 부사절)</p>
+      </div>
+    </div>
+    <div class="goal">
+      <div class="ic safe">🔄</div>
+      <div>
+        <h3>수동태 (be동사 + 과거분사)</h3>
+        <div class="eg" style="color:var(--safe)">The dirty spot <mark class="g">was cleaned</mark> by the lamp oil.</div>
+        <p>더러운 얼룩이 등유에 의해 깨끗하게 닦였다. (~되다/~되어지다)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">💡 각 탭의 <b>한글 보기</b> 버튼으로 해석을 켜고 끌 수 있어요. 대화문·본문 아래의 <b>문장분석</b>을 펼쳐 구문을 확인하고, 단어장과 확인문제로 점검하세요.</div>
+</section>
+
+<!-- ============ 대화문 ============ -->
+<section class="tab" id="dialogue">
+  <div class="section-head"><h2>Dialogues</h2><span class="ko">대화문 원본 + 해석 + 문장분석</span></div>
+  <p class="lead">노란색은 <mark>설명 요청하기</mark>, 초록색은 <mark class="g">확실성 표현</mark>입니다.</p>
+  <div class="toggle-row"><button class="toggle-btn" data-scope="dialogue">한글 보기 ON / OFF</button></div>
+  <div id="dialogue-wrap">
+
+  <div class="card">
+    <div class="card-title">Listen and Talk — A 1</div>
+    <div class="card-sub">VR 자동차 경주 체험</div>
+    <div class="line"><span class="who">B</span><span class="en">What is that woman doing there?</span><div class="ko-t">저 여자분은 저기서 무엇을 하고 있는 건가요?</div></div>
+    <div class="line"><span class="who">W</span><span class="en">She is experiencing VR car racing.</span><div class="ko-t">그녀는 가상 현실로 자동차 경주를 체험하고 있어.</div></div>
+    <div class="line"><span class="who">B</span><span class="en"><mark>Could you explain more about it?</mark></span><div class="ko-t">그것에 대해 더 설명해 주실 수 있나요?</div></div>
+    <div class="line"><span class="who">W</span><span class="en">With a VR device, you can be a car racer.</span><div class="ko-t">가상 현실 장비를 쓰면 자동차 경주 선수가 될 수 있어.</div></div>
+    <div class="line"><span class="who">B</span><span class="en">That sounds fun. I'd like to try it.</span><div class="ko-t">재미있을 것 같아요. 저도 해 보고 싶어요.</div></div>
+    <div class="line"><span class="who">W</span><span class="en">Then stand in line there.</span><div class="ko-t">그러면 저기서 줄을 서렴.</div></div>
+    <details class="analysis"><summary>📝 문장분석</summary><div class="ana-body">
+      <div class="ana-item"><span class="ana-key">What is that woman doing?</span> — 현재진행형 의문문 「의문사+be동사+주어+-ing ~?」.</div>
+      <div class="ana-item"><span class="ana-key">is experiencing</span> — 현재진행형(be동사+-ing) '~하는 중이다'. VR = Virtual Reality(가상 현실).</div>
+      <div class="ana-item g"><span class="ana-key">Could you explain more about it?</span> — 설명 요청하기. Could you ~?는 Can you ~?보다 더 정중한 표현.</div>
+      <div class="ana-item"><span class="ana-key">I'd like to try</span> — 「I'd like+to부정사」 = ~하고 싶다. I'd = I would.</div>
+      <div class="ana-item"><span class="ana-key">stand in line</span> — 줄을 서다.</div>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Listen and Talk — A 2</div>
+    <div class="card-sub">드론 날리는 법</div>
+    <div class="line"><span class="who">G</span><span class="en">I saw that your drone passed through the rings. That was cool!</span><div class="ko-t">당신의 드론이 고리들을 통과하는 것을 봤어요. 멋있었어요!</div></div>
+    <div class="line"><span class="who">M</span><span class="en">Thanks. Do you want to try it?</span><div class="ko-t">고마워. 그것을 해 보고 싶니?</div></div>
+    <div class="line"><span class="who">G</span><span class="en">I'd love to. How can I fly the drone?</span><div class="ko-t">그러고 싶어요. 어떻게 드론을 날릴 수 있나요?</div></div>
+    <div class="line"><span class="who">M</span><span class="en">You can use this controller.</span><div class="ko-t">이 조종 장치를 사용하면 돼.</div></div>
+    <div class="line"><span class="who">G</span><span class="en"><mark>Could you explain more about it?</mark></span><div class="ko-t">그것에 대해 더 설명해 주실 수 있나요?</div></div>
+    <div class="line"><span class="who">M</span><span class="en">Press the green button, and the drone goes up.</span><div class="ko-t">초록색 버튼을 누르면 드론이 올라간단다.</div></div>
+    <div class="line"><span class="who">G</span><span class="en">I see. What's next?</span><div class="ko-t">알겠어요. 다음은요?</div></div>
+    <div class="line"><span class="who">M</span><span class="en">Press the red button, and it goes down.</span><div class="ko-t">빨간색 버튼을 누르면 드론이 내려간단다.</div></div>
+    <div class="line"><span class="who">G</span><span class="en">It works! Thank you so much.</span><div class="ko-t">작동해요! 정말 고맙습니다.</div></div>
+    <details class="analysis"><summary>📝 문장분석</summary><div class="ana-body">
+      <div class="ana-item"><span class="ana-key">I saw that ~</span> — 동사 saw의 목적어절을 이끄는 명사절 접속사 that(생략 가능).</div>
+      <div class="ana-item"><span class="ana-key">passed through ~</span> — ~을 통과했다. through = ~을 통과하여.</div>
+      <div class="ana-item"><span class="ana-key">want to try / I'd love to</span> — want+to부정사 = ~하고 싶다. I'd love to = 그러고 싶다(= I'd like to).</div>
+      <div class="ana-item g"><span class="ana-key">Could you explain more about it?</span> — 설명 요청하기(= Could you explain it in more detail?).</div>
+      <div class="ana-item"><span class="ana-key">Press ~, and ...</span> — 「명령문, and ...」 = ~해라, 그러면 …할 것이다.</div>
+      <div class="ana-item"><span class="ana-key">It works!</span> — work = 작동하다.</div>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Listen and Talk — A 3</div>
+    <div class="card-sub">에어 로켓 날리기</div>
+    <div class="line"><span class="who">B</span><span class="en">Look! People are trying to fly air rockets!</span><div class="ko-t">봐! 사람들이 에어 로켓을 날리려고 하고 있어!</div></div>
+    <div class="line"><span class="who">G</span><span class="en">Which rocket will go the highest?</span><div class="ko-t">어떤 로켓이 가장 높이 갈까?</div></div>
+    <div class="line"><span class="who">B</span><span class="en"><mark class="g">I'm sure that</mark> the red rocket will go the highest.</span><div class="ko-t">나는 빨간 로켓이 가장 높이 갈 거라고 확신해.</div></div>
+    <div class="line"><span class="who">G</span><span class="en">Why do you think so?</span><div class="ko-t">왜 그렇게 생각해?</div></div>
+    <div class="line"><span class="who">B</span><span class="en">Its head looks different.</span><div class="ko-t">머리 부분이 다르게 생겼어.</div></div>
+    <div class="line"><span class="who">G</span><span class="en">Oh, you're right! The red rocket is sharper than the other rockets.</span><div class="ko-t">아, 네 말이 맞아! 빨간 로켓이 다른 로켓들보다 더 뾰족해.</div></div>
+    <details class="analysis"><summary>📝 문장분석</summary><div class="ana-body">
+      <div class="ana-item"><span class="ana-key">are trying to fly</span> — try+to부정사 = ~하려고 노력하다.</div>
+      <div class="ana-item"><span class="ana-key">the highest</span> — 부사 high의 최상급 '가장 높이'(high-higher-highest).</div>
+      <div class="ana-item g"><span class="ana-key">I'm sure that ~</span> — 확실성 표현. '나는 ~라고 확신해'. that 뒤에 「주어+동사」 절.</div>
+      <div class="ana-item"><span class="ana-key">looks different</span> — 「look+형용사」 = ~하게 보이다.</div>
+      <div class="ana-item"><span class="ana-key">sharper than ~</span> — 비교급 = ~보다 더 뾰족한.</div>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="card-title">In Everyday Life</div>
+    <div class="card-sub">주원이의 발명품 — 방해하지 않는 리코더</div>
+    <div class="line"><span class="who">R</span><span class="en">Juwon, you won the special prize in the invention contest. Great job!</span><div class="ko-t">주원, 발명 대회에서 특별상을 탔어요. 잘했어요!</div></div>
+    <div class="line"><span class="who">J</span><span class="en">Thank you. I'm proud of my invention.</span><div class="ko-t">고맙습니다. 저는 제 발명품이 자랑스러워요.</div></div>
+    <div class="line"><span class="who">R</span><span class="en">What's your invention?</span><div class="ko-t">당신의 발명품은 무엇인가요?</div></div>
+    <div class="line"><span class="who">J</span><span class="en">It's a recorder which doesn't bother other people.</span><div class="ko-t">그것은 다른 사람들을 방해하지 않는 리코더예요.</div></div>
+    <div class="line"><span class="who">R</span><span class="en">How does it work? <mark>Could you explain more about it?</mark></span><div class="ko-t">그것은 어떻게 작동하나요? 그것에 대해 더 설명해 줄 수 있나요?</div></div>
+    <div class="line"><span class="who">J</span><span class="en">I connected headphones to the recorder with a simple device. The device sends the sound from the recorder to the headphones.</span><div class="ko-t">저는 단순한 장치로 헤드폰을 리코더에 연결했어요. 그 장치가 리코더에서 헤드폰으로 소리를 보내요.</div></div>
+    <div class="line"><span class="who">R</span><span class="en">That's cool. When you wear the headphones, only you can hear the sound.</span><div class="ko-t">멋지네요. 그 헤드폰을 착용하면 당신만 소리를 들을 수 있군요.</div></div>
+    <div class="line"><span class="who">J</span><span class="en">Right. People can play the recorder any time. <mark class="g">I'm sure that</mark> this invention will be very helpful.</span><div class="ko-t">맞아요. 사람들은 언제든지 리코더를 연주할 수 있어요. 저는 이 발명품이 매우 도움이 될 거라고 확신해요.</div></div>
+    <details class="analysis"><summary>📝 문장분석</summary><div class="ana-body">
+      <div class="ana-item"><span class="ana-key">I'm proud of ~</span> — '나는 ~이 자랑스럽다'. of 뒤에는 명사(구)나 동명사.</div>
+      <div class="ana-item"><span class="ana-key">a recorder which doesn't bother ~</span> — 주격 관계대명사 which(= that). 선행사 a recorder가 단수라 doesn't.</div>
+      <div class="ana-item g"><span class="ana-key">Could you explain more about it?</span> — 설명 요청하기.</div>
+      <div class="ana-item"><span class="ana-key">connect A to B / from A to B</span> — A를 B에 연결하다 / A에서 B로.</div>
+      <div class="ana-item"><span class="ana-key">When you wear ~</span> — 시간 접속사 When = ~할 때. 뒤에 완전한 절.</div>
+      <div class="ana-item g"><span class="ana-key">I'm sure that ~</span> — 확실성 표현. 접속사 that 생략 가능.</div>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Enjoy the Clip — A</div>
+    <div class="card-sub">과학 퀴즈 쇼 (에펠 탑의 높이 변화)</div>
+    <div class="line"><span class="who">W</span><span class="en">Welcome to my science quiz show! I'm Isabel. Here is the first question. <mark class="g">I'm sure that</mark> you can find the right answer. The Eiffel Tower gets taller during the summer. Is this true or false? 3, 2, 1. The answer is true! The Eiffel Tower is 330 m. In summer, the temperature of the Eiffel Tower goes up. When the metal gets hot, it becomes bigger. So, the height of the tower becomes about 15 cm taller. In winter, the metal cools down, and the height of the tower becomes shorter. Now, let's answer another question together!</span><div class="ko-t">과학 퀴즈 쇼에 오신 것을 환영합니다! 저는 Isabel이에요. 첫 번째 문제입니다. 여러분이 옳은 답을 찾을 수 있을 거라고 확신해요. 에펠 탑은 여름에 더 높아집니다. 이것은 사실일까요, 거짓일까요? 3, 2, 1. 정답은 사실입니다! 에펠 탑은 330m입니다. 여름에는 에펠 탑의 온도가 올라갑니다. 금속은 뜨거워지면 더 커집니다. 그래서 탑의 높이가 약 15cm 더 높아집니다. 겨울에는 금속이 식고, 탑의 높이가 더 짧아집니다. 이제, 다른 문제를 함께 풀어 봅시다!</div></div>
+    <details class="analysis"><summary>📝 문장분석</summary><div class="ana-body">
+      <div class="ana-item"><span class="ana-key">Welcome to ~ / Here is ~</span> — ~에 온 것을 환영합니다 / 여기 ~이 있습니다(단수 the first question → is).</div>
+      <div class="ana-item g"><span class="ana-key">I'm sure that ~</span> — 확실성 표현.</div>
+      <div class="ana-item"><span class="ana-key">gets taller / becomes bigger</span> — 「get/become+형용사(비교급)」 = 더 ~해지다(상태 변화).</div>
+      <div class="ana-item"><span class="ana-key">during the summer</span> — 전치사 during = ~ 동안(특정 기간 명사와 함께).</div>
+      <div class="ana-item"><span class="ana-key">When the metal gets hot</span> — 시간 접속사 When = ~할 때.</div>
+      <div class="ana-item"><span class="ana-key">Let's answer ~</span> — 「Let's+동사원형」 = ~하자(제안).</div>
+    </div></details>
+  </div>
+
+  </div>
+</section>
+
+<!-- ============ 본문 ============ -->
+<section class="tab" id="reading">
+  <div class="section-head"><h2>Wonderful Inventions by Chance</h2><span class="ko">본문 원본 + 해석 + 문장분석</span></div>
+  <p class="lead">노란색은 <mark>목표 어법(although·수동태)</mark>입니다. 우연히 탄생한 세 가지 발명품 이야기예요.</p>
+  <div class="toggle-row"><button class="toggle-btn" data-scope="reading">한글 보기 ON / OFF</button></div>
+  <div id="reading-wrap">
+
+  <div class="card">
+    <div class="story-title">❶ A New Cookie Star: Chocolate Chip Cookies</div>
+    <div class="para"><span class="pnum">1</span><span class="en">In America, there was a famous cook, Ms. Wakefield. One day in 1938, she wanted to bake chocolate cookies. However, she didn't have enough time to melt chocolate. "Aha!" So, she cut a chocolate bar into small chips. Then, she mixed them with her dough and put the cookie dough into the oven.</span>
+    <div class="ko-t">미국에 Wakefield 씨라는 한 유명한 요리사가 있었다. 1938년 어느 날, 그녀는 초콜릿 쿠키를 굽고 싶었다. 그러나 그녀는 초콜릿을 녹일 충분한 시간이 없었다. "아하!" 그래서 그녀는 초콜릿 바를 작은 조각들로 잘랐다. 그런 다음, 그녀는 그것들을 반죽과 섞었고, 그 쿠키 반죽을 오븐에 넣었다.</div></div>
+    <div class="para"><span class="pnum">2</span><span class="en">When Ms. Wakefield opened the oven, she found that the chips were not melted into the dough. "Oh, no!" <mark>Although</mark> the chips remained in the cookies, she was not disappointed. Her new cookies were so delicious. She invented chocolate CHIP cookies!</span>
+    <div class="ko-t">Wakefield 씨가 오븐을 열었을 때, 그녀는 그 조각들이 반죽에 녹아들지 않은 것을 발견했다. "아, 안 돼!" 비록 그 조각들이 쿠키에 남아 있었지만, 그녀는 실망하지 않았다. 그녀의 새 쿠키들은 정말 맛있었다. 그녀가 초콜릿 '칩' 쿠키를 발명했다!</div></div>
+    <details class="analysis"><summary>📝 ❶ 초콜릿 칩 쿠키 문장분석</summary><div class="ana-body">
+      <div class="ana-item"><span class="ana-key">there was a famous cook, Ms. Wakefield</span> — there was+단수명사 '~이 있었다'. 콤마(,)는 동격(= 그 요리사의 이름).</div>
+      <div class="ana-item"><span class="ana-key">wanted to bake</span> — want+to부정사 = ~하고 싶다.</div>
+      <div class="ana-item"><span class="ana-key">enough time to melt</span> — enough+명사(time) / to melt는 형용사적 용법(녹일 충분한 시간).</div>
+      <div class="ana-item"><span class="ana-key">cut A into B</span> — A를 B로 자르다. cut은 과거형도 cut(불규칙).</div>
+      <div class="ana-item"><span class="ana-key">found that the chips were not melted</span> — found의 목적어절 that. were not melted는 수동태 부정형(녹여지지 않았다).</div>
+      <div class="ana-item g"><span class="ana-key">Although the chips remained ~</span> — 목표 어법: 접속사 although = 비록 ~이지만(양보). 주절 앞에 올 때 콤마(,).</div>
+      <div class="ana-item"><span class="ana-key">was not disappointed</span> — 감정 형용사 disappointed(실망한). 주어가 감정을 느끼는 대상 → 과거분사형.</div>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="story-title">❷ Finding Safety in Glass: Safety Glass</div>
+    <div class="para"><span class="pnum">3</span><span class="en">In 1903, a French scientist, Mr. Bénédictus, was experimenting with liquid plastic in a glass flask. He accidentally hit the glass flask, and it fell on the floor. "Oops!" <mark>Although</mark> the glass flask <mark>was broken</mark> into pieces, they still held together in the shape of the flask!</span>
+    <div class="ko-t">1903년에 프랑스의 과학자인 Bénédictus 씨는 유리 플라스크 안에 있는 액체 플라스틱으로 실험을 하고 있었다. 그가 실수로 유리 플라스크를 쳐서 그것이 바닥에 떨어졌다. "이런!" 비록 유리 플라스크는 깨져서 조각났지만, 그것들은 플라스크 모양으로 여전히 함께 붙어 있었다!</div></div>
+    <div class="para"><span class="pnum">4</span><span class="en">How could this happen? The secret was the liquid plastic in the flask. This finding led to his invention of safety glass. These days, we can find safety glass everywhere. For example, it <mark>is used</mark> for car windows. If there is a car accident, people are safer from sharp pieces of glass.</span>
+    <div class="ko-t">어떻게 이런 일이 일어날 수 있었을까? 비밀은 플라스크 안에 있는 액체 플라스틱이었다. 이 발견이 안전유리의 발명으로 이어졌다. 요즘 우리는 어디서나 안전유리를 찾을 수 있다. 예를 들어, 그것은 자동차 창문에 사용된다. 만약 자동차 사고가 난다면 사람들은 날카로운 유리 조각들로부터 더 안전하다.</div></div>
+    <details class="analysis"><summary>📝 ❷ 안전유리 문장분석</summary><div class="ana-body">
+      <div class="ana-item"><span class="ana-key">a French scientist, Mr. Bénédictus</span> — 동격의 콤마(같은 대상).</div>
+      <div class="ana-item"><span class="ana-key">was experimenting</span> — 과거진행형(was+-ing) = 실험을 하고 있었다. experiment with ~ = ~으로 실험하다.</div>
+      <div class="ana-item g"><span class="ana-key">Although ~ was broken into pieces</span> — 목표 어법: although(비록 ~이지만) + 수동태 was broken(깨졌다).</div>
+      <div class="ana-item"><span class="ana-key">hit / fell</span> — hit은 과거형도 hit. fall(fall-fell-fallen)은 자동사 '떨어지다'.</div>
+      <div class="ana-item"><span class="ana-key">led to ~</span> — ~로 이어지다. to는 전치사라 뒤에 명사(구).</div>
+      <div class="ana-item g"><span class="ana-key">it is used for ~</span> — 목표 어법: 현재형 수동태(be동사+p.p.) '~에 사용된다'. 행위자 불명확 → by 생략.</div>
+      <div class="ana-item"><span class="ana-key">If there is ~ / safer</span> — 조건 접속사 If, there is+단수명사. safer는 safe의 비교급.</div>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <div class="story-title">❸ Cleaning Clothes Without Water: Dry Cleaning</div>
+    <div class="para"><span class="pnum">5</span><span class="en">Can you clean your clothes without water? The answer is "yes." Dry cleaning uses oil to clean clothes. There's an interesting story about dry cleaning. In the 1800s, a factory worker in France spilled lamp oil on a tablecloth. The factory manager, Mr. Jolly, looked at the tablecloth and found something. "Wow!"</span>
+    <div class="ko-t">물 없이 옷을 세탁할 수 있을까? 정답은 '그렇다.'이다. 드라이클리닝은 옷을 세탁하기 위해 기름을 사용한다. 드라이클리닝에 관한 흥미로운 이야기가 있다. 1800년대에 프랑스에서 한 공장 노동자가 테이블보에 등유를 쏟았다. 공장 관리자인 Jolly 씨는 테이블보를 보고 무언가를 발견했다. "와!"</div></div>
+    <div class="para"><span class="pnum">6</span><span class="en">The dirty spot on the tablecloth <mark>was cleaned</mark> by the lamp oil! His discovery led to a new way of cleaning clothes. Now, dry cleaning <mark>is widely used</mark> around the world. These wonderful inventions came by chance. When things go wrong, don't be disappointed. Maybe you can be the next amazing inventor.</span>
+    <div class="ko-t">테이블보 위의 더러운 얼룩이 등유에 의해 깨끗해졌다! 그의 발견은 옷을 세탁하는 새로운 방법으로 이어졌다. 이제 드라이클리닝은 전 세계적으로 널리 사용된다. 이 훌륭한 발명품들은 우연히 나왔다. 일이 잘못될 때 실망하지 마라. 아마도 당신이 다음의 놀라운 발명가가 될 수도 있다.</div></div>
+    <details class="analysis"><summary>📝 ❸ 드라이클리닝 문장분석</summary><div class="ana-body">
+      <div class="ana-item"><span class="ana-key">without water / to clean clothes</span> — without = ~ 없이. to clean은 부사적 용법(목적, 세탁하기 위해).</div>
+      <div class="ana-item"><span class="ana-key">There's an interesting story</span> — there is+단수명사구.</div>
+      <div class="ana-item"><span class="ana-key">The factory manager, Mr. Jolly, looked ~ and found ~</span> — 동격의 콤마. looked와 found가 and로 병렬.</div>
+      <div class="ana-item g"><span class="ana-key">was cleaned by ~</span> — 목표 어법: 과거형 수동태 + by+행위자(등유에 의해 깨끗해졌다).</div>
+      <div class="ana-item g"><span class="ana-key">is widely used</span> — 목표 어법: 현재형 수동태. 부사 widely가 used 수식(널리 사용된다).</div>
+      <div class="ana-item"><span class="ana-key">a new way of cleaning</span> — 전치사 of 뒤 동명사 cleaning.</div>
+      <div class="ana-item"><span class="ana-key">don't be disappointed / amazing inventor</span> — 부정명령문 Don't+동사원형. 감정 형용사: disappointed(실망한), amazing(놀라움을 주는).</div>
+    </div></details>
+  </div>
+
+  </div>
+</section>
+
+<!-- ============ 표현·문법 ============ -->
+<section class="tab" id="grammar">
+  <div class="section-head"><h2>Expressions &amp; Grammar</h2><span class="ko">표현법 + 핵심 문법</span></div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill">표현 1</span> 설명 요청하기</div>
+    <div class="card-sub">어떤 내용에 대해 더 자세한 설명을 정중히 요청할 때</div>
+    <p class="ex-eng" style="font-size:18px"><b>Could you explain more about it?</b></p>
+    <p class="ex-ko">그것에 대해 더 설명해 주실 수 있나요? (Could you ~?는 Can you ~?보다 정중)</p>
+    <div class="gbox">
+      <div class="label">바꿔 쓸 수 있는 표현</div>
+      <ul class="ex-list">
+        <li><span class="ex-eng">Could you explain it in more detail?</span> <span class="ex-ko">그것을 더 자세히 설명해 주실 수 있나요?</span></li>
+        <li><span class="ex-eng">Could you tell me more about it?</span> <span class="ex-ko">제게 그것에 대해 더 말씀해 주실 수 있나요?</span></li>
+        <li><span class="ex-eng">What is that exactly?</span> <span class="ex-ko">그것은 정확히 무엇인가요?</span></li>
+        <li><span class="ex-eng">What do you mean by that?</span> <span class="ex-ko">그것은 무슨 뜻인가요?</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill safe">표현 2</span> 확실성 정도 표현하기</div>
+    <div class="card-sub">자신의 생각·사실에 대한 확신을 강조할 때</div>
+    <p class="ex-eng" style="font-size:18px"><b>I'm sure that</b> ~.</p>
+    <p class="ex-ko">나는 ~라고 확신한다. (that 뒤에 주어+동사 절, that 생략 가능)</p>
+    <div class="gbox">
+      <div class="label">바꿔 쓸 수 있는 표현</div>
+      <ul class="ex-list">
+        <li><span class="ex-eng">I'm certain that ~. / I'm confident that ~.</span></li>
+        <li><span class="ex-eng">I'm sure of/about ~.</span> <span class="ex-ko">나는 ~을 확신한다.</span></li>
+        <li><span class="ex-eng">I have no doubt that ~.</span> <span class="ex-ko">나는 ~에 의심이 전혀 없다.</span></li>
+      </ul>
+    </div>
+    <div class="tip" style="margin:8px 0 0">💡 sure 앞에 <b>quite, fairly, absolutely</b> 등을 붙이면 확실성의 정도를 더 강하게 표현할 수 있어요.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill">문법 A</span> 접속사 although (비록 ~이지만)</div>
+    <div class="card-sub">양보를 나타내는 부사절을 이끄는 접속사</div>
+    <p style="font-size:14.5px;color:var(--ink-soft)">although는 <b>'비록 ~이지만, ~일지라도'</b>의 뜻으로, 뒤에 <b>「주어+동사」를 갖춘 완전한 절</b>이 옵니다. 부사절이 주절 앞에 오면 부사절 뒤에 <b>콤마(,)</b>를 씁니다.</p>
+    <div class="gbox">
+      <p class="ex-eng"><b>Although</b> the chips remained in the cookies, she was not disappointed.</p>
+      <p class="ex-ko">비록 조각들이 쿠키에 남아 있었지만, 그녀는 실망하지 않았다.</p>
+      <p class="ex-eng" style="margin-top:8px"><b>Although</b> the glass flask was broken, they still held together.</p>
+      <p class="ex-ko">비록 유리 플라스크가 깨졌지만, 그것들은 여전히 함께 붙어 있었다.</p>
+    </div>
+    <div class="tip" style="margin:8px 0 0">⚠️ <b>유사 표현</b>: though, even though(비록 ~이지만) / despite, in spite of(~에도 불구하고, 뒤에 명사구). but으로도 같은 의미: <span class="eng">Though he was tired, he kept working.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill safe">문법 B</span> 수동태 (be동사 + 과거분사)</div>
+    <div class="card-sub">주어가 동작을 '당하는' 것을 나타냄</div>
+    <p style="font-size:14.5px;color:var(--ink-soft)">수동태는 <b>'be동사+과거분사(p.p.)(+by+행위자)'</b> 형태로, 주어가 동작의 대상일 때 씁니다. 행위자가 불분명·불필요하면 <b>'by+행위자'</b>를 생략합니다.</p>
+    <table class="usage">
+      <tr><td>능동태</td><td>The lamp oil <b>cleaned</b> the spot. 등유가 얼룩을 닦았다.</td></tr>
+      <tr><td>수동태</td><td>The spot <b>was cleaned</b> by the lamp oil. 얼룩이 등유에 의해 닦였다.</td></tr>
+    </table>
+    <div class="gbox" style="margin-top:12px">
+      <div class="label">본문 예문</div>
+      <p class="ex-eng">The glass flask <b>was broken</b> into pieces. (과거형 수동태)</p>
+      <p class="ex-eng" style="margin-top:6px">It <b>is used</b> for car windows. (현재형 수동태)</p>
+      <p class="ex-eng" style="margin-top:6px">Dry cleaning <b>is widely used</b> around the world.</p>
+      <div class="label" style="margin-top:10px">부정형 · 의문형</div>
+      <p style="font-size:14px;color:var(--ink-soft)">부정: be동사 + <b>not</b> + p.p. → <span class="eng">The cake <b>was not made</b> by him.</span><br>의문: <b>Be동사+주어+p.p.?</b> → <span class="eng">Was the cake made by him?</span></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill">자주 나오는 어법</span> 감정 형용사 · 비교급</div>
+    <div class="card-sub">본문·확인문제에 자주 등장</div>
+    <div class="label" style="font-weight:700;color:var(--accent-deep);font-size:14px;margin:6px 0 2px">감정을 나타내는 형용사 (-ing vs -ed)</div>
+    <table class="usage">
+      <tr><td>-ing</td><td>감정을 <b>일으키는</b> 주체 — an <b>amazing</b> inventor (놀라움을 주는 발명가)</td></tr>
+      <tr><td>-ed</td><td>감정을 <b>느끼는</b> 경험자 — she was <b>disappointed</b> (그녀는 실망했다)</td></tr>
+    </table>
+    <div class="gbox" style="margin-top:12px">
+      <div class="label">비교급 / 최상급</div>
+      <p style="font-size:14px;color:var(--ink-soft)">1음절 형용사·부사는 <b>-er / -est</b>를 붙입니다. (비교급 앞에 more를 또 쓰면 ✗)</p>
+      <p class="ex-eng">The red rocket is <b>sharper than</b> the others. (비교급)</p>
+      <p class="ex-eng" style="margin-top:6px">Which rocket will go <b>the highest</b>? (최상급)</p>
+      <p style="font-size:14px;color:var(--ink-soft);margin-top:8px"><b>get/become + 형용사</b> = ~한 상태가 되다: <span class="eng">It gets taller. / It becomes bigger.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 단어장 ============ -->
+<section class="tab" id="vocab">
+  <div class="section-head"><h2>Vocabulary</h2><span class="ko">단어장 (카드를 눌러 뜻 확인)</span></div>
+  <p class="hint">카드를 탭하면 뒤집혀 뜻이 나와요</p>
+  <div class="vocab-controls">
+    <button class="filter-btn active" data-filter="all">전체</button>
+    <button class="filter-btn" data-filter="d">대화문 단어</button>
+    <button class="filter-btn" data-filter="r">본문 단어</button>
+    <button class="filter-btn" id="flipAll" style="margin-left:auto;border-color:var(--ink);color:var(--ink)">전체 뒤집기</button>
+  </div>
+  <div class="vocab-grid" id="vocabGrid"></div>
+</section>
+
+<!-- ============ 확인문제 ============ -->
+<section class="tab" id="quiz">
+  <div class="section-head"><h2>Check-Up Quiz</h2><span class="ko">확인문제 (총 10문항)</span></div>
+  <p class="lead">보기를 누르면 정답·해설이 바로 나옵니다. 끝까지 풀고 점수를 확인하세요.</p>
+  <div id="quizWrap"></div>
+  <div class="scorebar">
+    <div><div class="num"><span id="score">0</span> / 10</div><div style="font-size:12px;color:#caa">맞힌 개수</div></div>
+    <button id="resetQuiz">다시 풀기</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  천재(소영순) 중2 · Lesson 3 <span class="eng">New Ideas Bring Big Changes</span><br>
+  에듀케레 바른교육연구소
+</footer>
+
+<script>
+/* ---------- TAB NAV ---------- */
+const nav=document.getElementById('nav');
+nav.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-tab]'); if(!b)return;
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('show'));
+  document.getElementById(b.dataset.tab).classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- 한글 보기 토글 ---------- */
+document.querySelectorAll('.toggle-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const wrap=document.getElementById(btn.dataset.scope+'-wrap');
+    wrap.classList.toggle('show-ko');
+  });
+});
+
+/* ---------- VOCAB ---------- */
+const vocab=[
+  // 대화문 단어 (d)
+  ['experience','체험하다, 경험하다','d'],['device','장비, 장치','d'],['stand in line','줄을 서다','d'],["I'd like to",'~하고 싶다','d'],
+  ['controller','조종 장치','d'],['press','누르다','d'],['work','작동하다','d'],['try to','~하려고 노력하다','d'],
+  ['highest','가장 높이','d'],['be sure that','~라고 확신하다','d'],['look + 형용사','~하게 보이다','d'],['sharp','뾰족한, 날카로운','d'],
+  ['be proud of','~이 자랑스러운','d'],['invention','발명품; 발명','d'],['bother','방해하다','d'],['connect A to B','A를 B에 연결하다','d'],
+  ['helpful','도움이 되는','d'],['temperature','온도','d'],['metal','금속','d'],['height','높이','d'],
+  ['get/become + 형용사','~한 상태가 되다','d'],['during','~ 동안','d'],
+  // 본문 단어 (r)
+  ['wonderful','훌륭한, 아주 좋은','r'],['by chance','우연히','r'],['chip','조각','r'],['cook','요리사','r'],
+  ['bake','~을 굽다','r'],['enough','충분한','r'],['melt','~을 녹이다','r'],['cut A into B','A를 B로 자르다','r'],
+  ['dough','밀가루 반죽','r'],['mix A with B','A를 B와 섞다','r'],['although','비록 ~이지만','r'],['remain','남아 있다','r'],
+  ['disappointed','실망한','r'],['delicious','매우 맛있는','r'],['invent','~을 발명하다','r'],['safety','안전','r'],
+  ['experiment','실험하다; 실험','r'],['liquid','액체','r'],['flask','플라스크','r'],['accidentally','우연히, 무심코','r'],
+  ['hit','~을 치다','r'],['fall','떨어지다','r'],['floor','바닥','r'],['break','~을 깨다, 부수다','r'],
+  ['piece','조각','r'],['hold together','함께 붙어 있다','r'],['secret','비밀','r'],['finding','(연구의) 결과, 발견','r'],
+  ['lead to','~으로 이어지다','r'],['everywhere','어디에나','r'],['for example','예를 들어','r'],['accident','사고','r'],
+  ['safe','안전한','r'],['clothes','옷, 의복','r'],['oil','기름','r'],['interesting','흥미로운','r'],
+  ['factory','공장','r'],['spill','~을 쏟다, 흘리다','r'],['lamp','등불, 램프','r'],['tablecloth','테이블보','r'],
+  ['manager','경영자, 관리자','r'],['dirty','더러운','r'],['spot','얼룩, 자국','r'],['discovery','발견','r'],
+  ['widely','널리','r'],['go wrong','잘못 되어가다','r'],['maybe','아마도, 어쩌면','r'],['amazing','놀라운','r'],
+  ['inventor','발명가','r']
+];
+const grid=document.getElementById('vocabGrid');
+function renderVocab(filter){
+  grid.innerHTML='';
+  vocab.filter(v=>filter==='all'||v[2]===filter).forEach(v=>{
+    const c=document.createElement('div');c.className='flip';
+    c.innerHTML=`<div class="flip-in">
+      <div class="flip-face flip-front">${v[0]}</div>
+      <div class="flip-face flip-back">${v[1]}<small>${v[2]==='d'?'대화문':'본문'}</small></div>
+    </div>`;
+    c.addEventListener('click',()=>c.classList.toggle('flipped'));
+    grid.appendChild(c);
+  });
+}
+renderVocab('all');
+document.querySelectorAll('.filter-btn[data-filter]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');renderVocab(b.dataset.filter);
+  });
+});
+let allFlipped=false;
+document.getElementById('flipAll').addEventListener('click',()=>{
+  allFlipped=!allFlipped;
+  document.querySelectorAll('.flip').forEach(c=>c.classList.toggle('flipped',allFlipped));
+});
+
+/* ---------- QUIZ ---------- */
+const quiz=[
+  {q:'The dirty spot on the tablecloth ____ by the lamp oil. <br><span class="qen" style="color:var(--ink-faint)">(수동태)</span>',
+   o:['cleaned','was cleaned','was cleaning','cleans'],a:1,
+   ex:'얼룩이 \'닦이는\' 대상이므로 수동태(be동사+p.p.) → was cleaned. by the lamp oil(행위자).'},
+  {q:'____ the chips remained in the cookies, she was not disappointed. <br><span class="qen" style="color:var(--ink-faint)">(접속사)</span>',
+   o:['Because','Although','So','If'],a:1,
+   ex:'앞뒤 내용이 대조됨 → 양보의 접속사 Although(비록 ~이지만).'},
+  {q:'"Could you explain more about it?"의 뜻으로 알맞은 것은?',
+   o:['그것에 대해 더 설명해 주실 수 있나요?','나는 ~라고 확신해요.','그것을 해 보고 싶어요.','무슨 뜻인가요?'],a:0,
+   ex:'Could you explain more about it? = 설명 요청하기. Could you ~?는 정중한 표현.'},
+  {q:'"I\'m sure that ~"의 뜻으로 알맞은 것은?',
+   o:['~인지 궁금하다','나는 ~라고 확신한다','~하면 안 된다','~에 대해 설명해 줘'],a:1,
+   ex:'I\'m sure that ~ = 나는 ~라고 확신한다(= I\'m certain/confident that ~).'},
+  {q:'Although the glass flask ____ into pieces, they still held together. <br><span class="qen" style="color:var(--ink-faint)">(수동태)</span>',
+   o:['broke','was broke','was broken','breaking'],a:2,
+   ex:'플라스크가 \'깨지는\' 대상 → 수동태 was broken (be동사+과거분사 broken).'},
+  {q:'단어와 뜻의 연결이 <b>틀린</b> 것은?',
+   o:['by chance — 우연히','disappointed — 실망한','accidentally — 무심코','melt — 섞다'],a:3,
+   ex:'melt는 "녹이다"입니다. ("섞다"는 mix)'},
+  {q:'Dry cleaning ____ widely around the world. <br><span class="qen" style="color:var(--ink-faint)">(수동태)</span>',
+   o:['uses','is used','using','used'],a:1,
+   ex:'드라이클리닝이 \'사용되는\' 대상 → 현재형 수동태 is used. 부사 widely가 used 수식.'},
+  {q:'본문에서 깨진 유리 조각들이 함께 붙어 있게 한 \'비밀\'은 무엇인가?',
+   o:['오븐의 열','플라스크 안의 액체 플라스틱','테이블보','등유'],a:1,
+   ex:'The secret was the liquid plastic in the flask. (플라스크 안의 액체 플라스틱)'},
+  {q:'감정 형용사의 쓰임이 <b>알맞은</b> 것은?',
+   o:['she was disappointing','an amazed inventor','the next amazing inventor','I was boring'],a:2,
+   ex:'발명가가 \'놀라움을 주는\' 주체 → amazing inventor. 사람이 \'느끼면\' -ed(disappointed).'},
+  {q:'Safety glass ____ for car windows. <br><span class="qen" style="color:var(--ink-faint)">(수동태)</span>',
+   o:['is used','uses','use','using'],a:0,
+   ex:'안전유리가 \'사용되는\' 대상 → 수동태 is used. 행위자 불명확이라 by 생략.'}
+];
+const qWrap=document.getElementById('quizWrap');
+let answered={},score=0;
+function renderQuiz(){
+  qWrap.innerHTML='';answered={};score=0;document.getElementById('score').textContent=0;
+  quiz.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='card q';
+    let opts=item.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="mk"></span><span class="opt-en">${o}</span></button>`).join('');
+    d.innerHTML=`<div class="qtext"><span class="qnum">Q${i+1}.</span>${item.q}</div>
+      <div class="opts">${opts}</div>
+      <div class="explain" id="ex${i}">💡 ${item.ex}</div>`;
+    qWrap.appendChild(d);
+  });
+}
+qWrap.addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  const qi=+b.dataset.q, oi=+b.dataset.o;
+  if(answered[qi]!==undefined)return;
+  answered[qi]=oi;
+  const correct=quiz[qi].a;
+  const opts=qWrap.querySelectorAll(`.opt[data-q="${qi}"]`);
+  opts.forEach(o=>{
+    o.classList.add('disabled');
+    const j=+o.dataset.o;
+    if(j===correct){o.classList.add('correct');o.querySelector('.mk').textContent='✓';}
+    if(j===oi&&oi!==correct){o.classList.add('wrong');o.querySelector('.mk').textContent='✕';}
+  });
+  if(oi===correct)score++;
+  document.getElementById('score').textContent=score;
+  document.getElementById('ex'+qi).classList.add('show');
+});
+document.getElementById('resetQuiz').addEventListener('click',()=>{renderQuiz();window.scrollTo({top:document.getElementById('quiz').offsetTop-60,behavior:'smooth'});});
+renderQuiz();
+</script>
+</body>
+</html>
